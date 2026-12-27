@@ -3,6 +3,28 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen)
 
+<h3 align="center">Calendly's booking calendar on a Hugo page</h3>
+
+A Hugo module with one shortcode, `calendly`, which embeds the inline widget of [Calendly](https://calendly.com), so that visitors can book a meeting without leaving the page.
+
+## Usage
+
+Import the module in the site's configuration:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-calendly
+```
+
+Then give the shortcode the address of a scheduling page:
+
+```go-html-template
+{{< calendly "https://calendly.com/your-name/your-event" >}}
+```
+
+It loads Calendly's script from calendly.com on the pages that use it, and only there. The address may also be named, as in `url="https://…"`. The build fails without one.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
